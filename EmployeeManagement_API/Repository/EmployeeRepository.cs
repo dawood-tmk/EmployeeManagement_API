@@ -1,32 +1,43 @@
-﻿using EmployeeManagement_API.Models;
+﻿using EmployeeManagement_API.Data;
+using EmployeeManagement_API.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace EmployeeManagement_API.Repository
 {
     public class EmployeeRepository : IEmployeeRepository
     {
-        public Task<Employee> AddEmployeeAsync(Employee employee)
+        private readonly AppDbContext _context;
+        public EmployeeRepository(AppDbContext context)
         {
-            throw new NotImplementedException();
+            _context = context;
+        }
+        public async Task AddEmployeeAsync(Employee employee)
+        {
+            await _context.Employees.AddAsync(employee);
+            await _context.SaveChangesAsync();
         }
 
-        public Task<Employee> DeleteEmployeeAsync(int id)
+        public async Task DeleteEmployeeAsync(int id)
         {
-            throw new NotImplementedException();
+            var employeeid = await _context.Employees.FindAsync(id);
+            _context.Employees.Remove(employeeid);
+            await _context.SaveChangesAsync();
         }
 
-        public Task<IEnumerable<Employee>> GetAllAsync()
+        public async Task<IEnumerable<Employee?>> GetAllAsync()
         {
-            throw new NotImplementedException();
+            return await _context.Employees.ToListAsync();
         }
 
-        public Task<Employee> GetByIdAsync(int id)
+        public async Task<Employee?> GetByIdAsync(int id)
         {
-            throw new NotImplementedException();
+            return await _context.Employees.FindAsync(id);
         }
 
-        public Task<Employee> UpdateEmployeeAsync(Employee employee)
+        public async Task UpdateEmployeeAsync(Employee employee)
         {
-            throw new NotImplementedException();
+            _context.Employees.Update(employee);
+            await _context.SaveChangesAsync();
         }
     }
 }
