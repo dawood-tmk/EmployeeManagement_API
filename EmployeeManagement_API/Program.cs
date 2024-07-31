@@ -1,4 +1,5 @@
 using EmployeeManagement_API.Data;
+using EmployeeManagement_API.Repository;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -6,19 +7,38 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<AppDbContext>(options =>
 options.UseInMemoryDatabase("EmployeeDB"));
 
+
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+builder.Services.AddControllers();
 builder.Services.AddCors(Options =>
 {
     Options.AddPolicy("MyCors", builder =>
     {
         builder
-        .WithOrigins("http:\\localhost:4200")
+        .WithOrigins("http://localhost:4200")
         .AllowAnyMethod()
         .AllowAnyHeader();
     });
 });
+builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>();
 var app = builder.Build();
+
+if (app.Environment.IsDevelopment())
+{
+    //app.UseDeveloperExceptionPage();
+    app.UseSwagger();
+    app.UseSwaggerUI(c =>
+{
+    c.SwaggerEndpoint("/swagger/v1/swagger.json", "API V1");
+    c.RoutePrefix = string.Empty;  // Set Swagger UI at the app's root
+});
+}
+
 app.UseCors("MyCors");
 
-app.MapGet("/", () => "Hello World!");
+
+app.MapControllers();
+//app.MapGet("/", () => "Hello World!");
 
 app.Run();

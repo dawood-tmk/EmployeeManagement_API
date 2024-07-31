@@ -10,7 +10,7 @@ namespace EmployeeManagement_API.Data
 
         }
 
-        public DbSet<Employee> Employees { get; set; }
+        public DbSet<Employee?> Employees { get; set; }
 
     }
 }
