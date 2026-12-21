@@ -1,11 +1,15 @@
 using EmployeeManagement_API.Data;
+<<<<<<< HEAD
 using EmployeeManagement_API.Repository;
+=======
+>>>>>>> 4ec859baa93e627aab46d78d4cce636a32056b86
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDbContext<AppDbContext>(options =>
 options.UseInMemoryDatabase("EmployeeDB"));
+<<<<<<< HEAD
 
 
 builder.Services.AddEndpointsApiExplorer();
@@ -40,5 +44,10 @@ app.UseCors("MyCors");
 
 app.MapControllers();
 //app.MapGet("/", () => "Hello World!");
+=======
+var app = builder.Build();
+
+app.MapGet("/", () => "Hello World!");
+>>>>>>> 4ec859baa93e627aab46d78d4cce636a32056b86
 
 app.Run();
